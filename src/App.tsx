@@ -28,21 +28,33 @@ const delay = (i: number) => ({ "--d": `${(i % 3) * 80}ms` }) as CSSProperties;
 function ProjectCard({ p, i, pop }: { p: Project; i: number; pop: boolean }) {
   return (
     <Card id={p.id} className={pop ? "proj pop" : "proj"} data-reveal={pop ? undefined : true} style={delay(i)}>
-      <div className="proj-top">
-        <span className="label">{p.label}</span>
-        {p.meta && <span className={p.meta === "Live" ? "meta live-dot" : "meta"}>{p.meta}</span>}
-      </div>
-      <Card.Title className="proj-title">{p.title}</Card.Title>
+      {/* coloured title block */}
+      <Card.Header className="proj-head">
+        <div className="proj-top">
+          <span className="label">{p.label}</span>
+          {p.meta && <span className={p.meta === "Live" ? "meta live-dot" : "meta"}>{p.meta}</span>}
+        </div>
+        <Card.Title className="proj-title">{p.title}</Card.Title>
+      </Card.Header>
+      {/* round icon in the corner: opens the live site, the words show on hover */}
+      {p.live && (
+        <a className="live" href={p.live}>
+          <span>{p.liveLabel ?? "Open app"}</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M7 4H3.5v10.5H14V11M10 3h5v5M15 3L8 10" /></svg>
+        </a>
+      )}
       <Card.Content className="proj-body">
         {p.text.map((t) => <p key={t}>{t}</p>)}
       </Card.Content>
       <div className="tags">
         {p.tags.map((t) => <Chip key={t} size="sm" variant="secondary" className="tag">{t}</Chip>)}
       </div>
-      <Card.Footer className="proj-links">
-        {p.code && <a href={p.code}>View code <span aria-hidden="true">→</span></a>}
-        {p.live && <a href={p.live}>{p.liveLabel ?? "Open app"} <span aria-hidden="true">↗</span></a>}
-      </Card.Footer>
+      {/* "View code" fills the bottom edge */}
+      {p.code && (
+        <Card.Footer className="proj-foot">
+          <a href={p.code}>View code <span aria-hidden="true">→</span></a>
+        </Card.Footer>
+      )}
     </Card>
   );
 }

@@ -21,7 +21,7 @@ export const me = {
 // The four numbers under the top section
 export const stats = [
   { value: "0.55 F1", label: "PaliGo vs 0.20 baseline" },
-  { value: "11", label: "Projects on GitHub & live" },
+  { value: "12", label: "Projects on GitHub & live" },
   { value: "86%", label: "Test coverage, scheduling app" },
   { value: "2027", label: "Expected graduation" },
 ];
@@ -127,6 +127,19 @@ export const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript", "WordPress"],
     live: "https://msspal.org",
     liveLabel: "Visit website",
+  },
+  {
+    id: "paliroots",
+    title: "Paliroots: Palestinian heritage store",
+    label: "Web · Full stack",
+    meta: "Course project",
+    cats: ["Web", "Software"],
+    text: [
+      "An online store for Palestinian heritage products, recreating the real Paliroots brand, with collections, a slide-out cart, a wishlist and a full checkout.",
+      "Customers sign up with email verification, and admins manage products, stock and orders from their own dashboard. My first web project, built for a Web Programming course.",
+    ],
+    tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    code: "https://github.com/Shahddwekat/Paliroots-store",
   },
 ];
 
